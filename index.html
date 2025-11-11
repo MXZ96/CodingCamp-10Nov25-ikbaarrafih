@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <div class="header-section mb-5">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <h1 class="fw-bold text-primary mb-2">
+            <i class="bi bi-check2-square me-2"></i>My To-Do List
+          </h1>
+          <p class="text-muted small">Stay organized and productive</p>
+        </div>
+        <button id="darkModeToggle" class="btn btn-outline-dark">🌙 Dark Mode</button>
+      </div>
+      
+      <div class="row g-3">
+        <div class="col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon bg-primary"><i class="bi bi-list-check"></i></div>
+            <div>
+              <div class="stat-value" id="stat-total">0</div>
+              <div class="stat-label">Total Tasks</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon bg-warning"><i class="bi bi-hourglass-split"></i></div>
+            <div>
+              <div class="stat-value" id="stat-pending">0</div>
+              <div class="stat-label">Pending</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon bg-success"><i class="bi bi-check-circle"></i></div>
+            <div>
+              <div class="stat-value" id="stat-done">0</div>
+              <div class="stat-label">Completed</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon bg-info"><i class="bi bi-percent"></i></div>
+            <div>
+              <div class="stat-value" id="stat-progress">0%</div>
+              <div class="stat-label">Progress</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-lg border-0 p-4 main-card">
+      <form id="todoForm" class="row g-3 mb-4">
+        <div class="col-md-5">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-pencil-square"></i></span>
+            <input type="text" id="taskInput" class="form-control" placeholder="What do you need to do?" required aria-label="Task">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <input type="date" id="dateInput" class="form-control" required aria-label="Due date">
+        </div>
+        <div class="col-md-2">
+          <select id="priorityInput" class="form-select" aria-label="Priority">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+        <div class="col-md-2 d-grid">
+          <button type="submit" class="btn btn-primary btn-add">
+            <i class="bi bi-plus-circle me-1"></i>Add
+          </button>
+        </div>
+      </form>
+
+      <div class="divider mb-4"></div>
+
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-2">
+        <div class="d-flex gap-2 align-items-center w-100 w-md-auto">
+          <div class="input-group flex-grow-1" style="max-width: 300px;">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input id="searchInput" class="form-control" placeholder="Search tasks..." aria-label="Search tasks">
+          </div>
+          <button id="clearCompleted" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-trash me-1"></i>Clear
+          </button>
+        </div>
+        <div class="d-flex gap-2 align-items-center mt-2 mt-md-0">
+          <select id="filter" class="form-select w-auto">
+            <option value="all"><i class="bi bi-list"></i> All</option>
+            <option value="pending"><i class="bi bi-hourglass-split"></i> Pending</option>
+            <option value="done"><i class="bi bi-check-circle"></i> Done</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="progress-container mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <small class="text-muted">Completion Progress</small>
+          <small class="fw-semibold" id="progress-text">0 / 0</small>
+        </div>
+        <div class="progress">
+          <div id="progressBar" class="progress-bar progress-bar-animated" role="progressbar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="emptyState" class="text-center py-5" style="display: none;">
+        <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc;"></i>
+        <p class="text-muted mt-3 mb-0">No tasks yet. Add one to get started! 🚀</p>
+      </div>
+
+      <ul id="todoList" class="list-group task-list"></ul>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
